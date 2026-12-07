@@ -1,0 +1,15 @@
+{
+  "key": "T1",
+  "model": "MobileNetV2 TL (FT top30, lr=1e-5)",
+  "type": "transfer",
+  "params_total": 2264389,
+  "params_trainable": 1517125,
+  "learning_rate": "0.001 -> 1e-05",
+  "dropout": 0.2,
+  "epochs_run": 25,
+  "train_time_min": 12.2,
+  "best_val_acc": 0.8167,
+  "val_macro_f1": 0.8194,
+  "test_acc": 0.8167,
+  "test_macro_f1": 0.8153
+}

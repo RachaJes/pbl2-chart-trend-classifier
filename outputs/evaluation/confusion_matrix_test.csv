@@ -1,0 +1,6 @@
+,Uptrend,Sideway_Up,Sideway,Sideway_Down,Downtrend
+Uptrend,60,0,0,0,0
+Sideway_Up,1,59,0,0,0
+Sideway,0,6,54,0,0
+Sideway_Down,0,0,5,55,0
+Downtrend,0,0,0,0,60

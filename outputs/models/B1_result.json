@@ -1,0 +1,15 @@
+{
+  "key": "B1",
+  "model": "Baseline CNN (lr=1e-3, dropout=0.3)",
+  "type": "baseline",
+  "params_total": 423397,
+  "params_trainable": 422437,
+  "learning_rate": 0.001,
+  "dropout": 0.3,
+  "epochs_run": 24,
+  "train_time_min": 29.6,
+  "best_val_acc": 0.7467,
+  "val_macro_f1": 0.7486,
+  "test_acc": 0.7167,
+  "test_macro_f1": 0.7188
+}

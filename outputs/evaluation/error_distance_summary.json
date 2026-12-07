@@ -1,0 +1,9 @@
+{
+  "n_test": 300,
+  "n_errors": 12,
+  "errors_adjacent_class(|d|=1)": 12,
+  "errors_2_steps(|d|=2)": 0,
+  "errors_3plus_steps(|d|>=3)": 0,
+  "opposite_direction_errors(Up*<->Down*)": 0,
+  "accuracy_within_one_class": 1.0
+}

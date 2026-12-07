@@ -1,0 +1,15 @@
+{
+  "classes": [
+    "Uptrend",
+    "Sideway_Up",
+    "Sideway",
+    "Sideway_Down",
+    "Downtrend"
+  ],
+  "img_size": 224,
+  "best_key": "T2",
+  "best_model": "MobileNetV2 TL (FT top60, lr=1e-4, dropout=0.4)",
+  "test_accuracy": 0.96,
+  "test_macro_f1": 0.96,
+  "input": "RGB uint8/float 0-255, 224x224 (normalization is inside the model)"
+}

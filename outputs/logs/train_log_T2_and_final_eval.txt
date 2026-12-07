@@ -1,0 +1,77 @@
+train (1400, 224, 224, 3) val (300, 224, 224, 3) test (300, 224, 224, 3)
+
+===== T2: MobileNetV2 TL (FT top60, lr=1e-4, dropout=0.4) =====
+Epoch 1/10
+44/44 - 26s - 595ms/step - accuracy: 0.3771 - loss: 1.3787 - val_accuracy: 0.4600 - val_loss: 1.2163 - learning_rate: 0.0010
+Epoch 2/10
+44/44 - 20s - 444ms/step - accuracy: 0.5200 - loss: 1.1267 - val_accuracy: 0.5000 - val_loss: 1.1460 - learning_rate: 0.0010
+Epoch 3/10
+44/44 - 17s - 392ms/step - accuracy: 0.5793 - loss: 1.0037 - val_accuracy: 0.4867 - val_loss: 1.1014 - learning_rate: 0.0010
+Epoch 4/10
+44/44 - 24s - 553ms/step - accuracy: 0.6171 - loss: 0.9451 - val_accuracy: 0.4767 - val_loss: 1.0934 - learning_rate: 0.0010
+Epoch 5/10
+44/44 - 20s - 445ms/step - accuracy: 0.6250 - loss: 0.9108 - val_accuracy: 0.5667 - val_loss: 1.0265 - learning_rate: 0.0010
+Epoch 6/10
+44/44 - 18s - 419ms/step - accuracy: 0.6843 - loss: 0.8434 - val_accuracy: 0.5367 - val_loss: 1.0126 - learning_rate: 0.0010
+Epoch 7/10
+44/44 - 17s - 384ms/step - accuracy: 0.6536 - loss: 0.8397 - val_accuracy: 0.5467 - val_loss: 0.9902 - learning_rate: 0.0010
+Epoch 8/10
+44/44 - 20s - 455ms/step - accuracy: 0.6907 - loss: 0.7924 - val_accuracy: 0.6267 - val_loss: 0.9352 - learning_rate: 0.0010
+Epoch 9/10
+44/44 - 17s - 384ms/step - accuracy: 0.7164 - loss: 0.7639 - val_accuracy: 0.6067 - val_loss: 0.9203 - learning_rate: 0.0010
+Epoch 10/10
+44/44 - 28s - 639ms/step - accuracy: 0.6886 - loss: 0.7612 - val_accuracy: 0.6267 - val_loss: 0.9392 - learning_rate: 0.0010
+Epoch 11/25
+44/44 - 36s - 823ms/step - accuracy: 0.6029 - loss: 1.0151 - val_accuracy: 0.7533 - val_loss: 0.5865 - learning_rate: 1.0000e-04
+Epoch 12/25
+44/44 - 37s - 837ms/step - accuracy: 0.8350 - loss: 0.4095 - val_accuracy: 0.8467 - val_loss: 0.3850 - learning_rate: 1.0000e-04
+Epoch 13/25
+44/44 - 27s - 606ms/step - accuracy: 0.9050 - loss: 0.2469 - val_accuracy: 0.8967 - val_loss: 0.2752 - learning_rate: 1.0000e-04
+Epoch 14/25
+44/44 - 42s - 961ms/step - accuracy: 0.9243 - loss: 0.2125 - val_accuracy: 0.7900 - val_loss: 0.4779 - learning_rate: 1.0000e-04
+Epoch 15/25
+44/44 - 44s - 1s/step - accuracy: 0.9286 - loss: 0.1839 - val_accuracy: 0.8900 - val_loss: 0.2635 - learning_rate: 1.0000e-04
+Epoch 16/25
+44/44 - 36s - 828ms/step - accuracy: 0.9500 - loss: 0.1393 - val_accuracy: 0.9100 - val_loss: 0.2302 - learning_rate: 1.0000e-04
+Epoch 17/25
+44/44 - 24s - 544ms/step - accuracy: 0.9643 - loss: 0.1056 - val_accuracy: 0.9400 - val_loss: 0.2043 - learning_rate: 1.0000e-04
+Epoch 18/25
+44/44 - 43s - 976ms/step - accuracy: 0.9679 - loss: 0.0833 - val_accuracy: 0.9500 - val_loss: 0.1718 - learning_rate: 1.0000e-04
+Epoch 19/25
+44/44 - 23s - 525ms/step - accuracy: 0.9664 - loss: 0.0993 - val_accuracy: 0.9300 - val_loss: 0.1706 - learning_rate: 1.0000e-04
+Epoch 20/25
+44/44 - 22s - 495ms/step - accuracy: 0.9807 - loss: 0.0725 - val_accuracy: 0.9467 - val_loss: 0.1359 - learning_rate: 1.0000e-04
+Epoch 21/25
+44/44 - 50s - 1s/step - accuracy: 0.9764 - loss: 0.0655 - val_accuracy: 0.9433 - val_loss: 0.1473 - learning_rate: 1.0000e-04
+Epoch 22/25
+44/44 - 28s - 645ms/step - accuracy: 0.9829 - loss: 0.0613 - val_accuracy: 0.9333 - val_loss: 0.1620 - learning_rate: 1.0000e-04
+Epoch 23/25
+44/44 - 30s - 680ms/step - accuracy: 0.9850 - loss: 0.0458 - val_accuracy: 0.9633 - val_loss: 0.1125 - learning_rate: 1.0000e-04
+Epoch 24/25
+44/44 - 35s - 788ms/step - accuracy: 0.9843 - loss: 0.0459 - val_accuracy: 0.9133 - val_loss: 0.2104 - learning_rate: 1.0000e-04
+Epoch 25/25
+44/44 - 35s - 789ms/step - accuracy: 0.9864 - loss: 0.0477 - val_accuracy: 0.9700 - val_loss: 0.1513 - learning_rate: 1.0000e-04
+{'key': 'T2', 'model': 'MobileNetV2 TL (FT top60, lr=1e-4, dropout=0.4)', 'type': 'transfer', 'params_total': 2264389, 'params_trainable': 1938181, 'learning_rate': '0.001 -> 0.0001', 'dropout': 0.4, 'epochs_run': 25, 'train_time_min': 12.0, 'best_val_acc': 0.97, 'val_macro_f1': 0.97, 'test_acc': 0.96, 'test_macro_f1': 0.96}
+
+ key                                           model     type  params_total  params_trainable   learning_rate  dropout  epochs_run  train_time_min  best_val_acc  val_macro_f1  test_acc  test_macro_f1
+ B1             Baseline CNN (lr=1e-3, dropout=0.3) baseline        423397            422437           0.001      0.3          24            29.6        0.7467        0.7486    0.7167         0.7188
+ B2             Baseline CNN (lr=3e-4, dropout=0.5) baseline        423397            422437          0.0003      0.5          14            17.9        0.6733        0.6634    0.6067         0.5856
+ T1              MobileNetV2 TL (FT top30, lr=1e-5) transfer       2264389           1517125  0.001 -> 1e-05      0.2          25            12.2        0.8167        0.8194    0.8167         0.8153
+ T2 MobileNetV2 TL (FT top60, lr=1e-4, dropout=0.4) transfer       2264389           1938181 0.001 -> 0.0001      0.4          25            12.0        0.9700        0.9700    0.9600         0.9600
+
+Best model (by validation accuracy): T2 — MobileNetV2 TL (FT top60, lr=1e-4, dropout=0.4)
+              precision    recall  f1-score   support
+
+     Uptrend     0.9836    1.0000    0.9917        60
+  Sideway_Up     0.9077    0.9833    0.9440        60
+     Sideway     0.9153    0.9000    0.9076        60
+Sideway_Down     1.0000    0.9167    0.9565        60
+   Downtrend     1.0000    1.0000    1.0000        60
+
+    accuracy                         0.9600       300
+   macro avg     0.9613    0.9600    0.9600       300
+weighted avg     0.9613    0.9600    0.9600       300
+
+WARNING:tensorflow:5 out of the last 16 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x7fbdcd0b0f40> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+{'n_test': 300, 'n_errors': 12, 'errors_adjacent_class(|d|=1)': 12, 'errors_2_steps(|d|=2)': 0, 'errors_3plus_steps(|d|>=3)': 0, 'opposite_direction_errors(Up*<->Down*)': 0, 'accuracy_within_one_class': 1.0}
+Saved 10 error-analysis images. Total test errors: 12

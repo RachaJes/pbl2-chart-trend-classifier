@@ -1,0 +1,13 @@
+image,asset,start_date,end_date,true,pred,confidence,S_slope_norm,r2,range_atr,p_Uptrend,p_Sideway_Up,p_Sideway,p_Sideway_Down,p_Downtrend
+data/images/test/Sideway/AAPL_2017-11-02_2018-01-16.png,AAPL,2017-11-02,2018-01-16,Sideway,Sideway_Up,0.9813,0.65,0.045,5.38,0.0,0.9813,0.0187,0.0,0.0
+data/images/test/Sideway/ORCL_2013-06-07_2013-08-16.png,ORCL,2013-06-07,2013-08-16,Sideway,Sideway_Up,0.9659,0.28,0.002,7.67,0.0001,0.9659,0.034,0.0,0.0
+data/images/test/Sideway_Down/ORCL_2013-03-08_2013-05-17.png,ORCL,2013-03-08,2013-05-17,Sideway_Down,Sideway,0.9402,-1.76,0.067,7.8,0.0,0.0332,0.9402,0.0266,0.0
+data/images/test/Sideway_Up/VIX_2024-06-28_2024-09-05.png,VIX,2024-06-28,2024-09-05,Sideway_Up,Uptrend,0.868,2.04,0.15,17.71,0.868,0.0967,0.0001,0.0351,0.0001
+data/images/test/Sideway_Down/GOOG_2017-06-06_2017-08-15.png,GOOG,2017-06-06,2017-08-15,Sideway_Down,Sideway,0.7101,-1.88,0.176,5.81,0.0,0.0,0.7101,0.2899,0.0
+data/images/test/Sideway_Down/GOOG_2016-03-07_2016-05-16.png,GOOG,2016-03-07,2016-05-16,Sideway_Down,Sideway,0.6729,-1.54,0.077,6.72,0.0,0.0,0.6729,0.3271,0.0
+data/images/test/Sideway_Down/VIX_2023-05-26_2023-08-03.png,VIX,2023-05-26,2023-08-03,Sideway_Down,Sideway,0.6502,-1.59,0.16,6.57,0.0,0.0,0.6502,0.3498,0.0
+data/images/test/Sideway/ORCL_2014-04-25_2014-07-07.png,ORCL,2014-04-25,2014-07-07,Sideway,Sideway_Up,0.5888,0.63,0.022,6.31,0.0,0.5888,0.4112,0.0,0.0
+data/images/test/Sideway/ORCL_2013-03-13_2013-05-22.png,ORCL,2013-03-13,2013-05-22,Sideway,Sideway_Up,0.5858,0.1,0.0,7.85,0.0,0.5858,0.414,0.0001,0.0
+data/images/test/Sideway_Down/JPYUSD_2019-12-03_2020-02-12.png,JPYUSD,2019-12-03,2020-02-12,Sideway_Down,Sideway,0.5476,-2.18,0.167,7.21,0.0,0.0,0.5476,0.4524,0.0
+data/images/test/Sideway/NVDA_2014-02-18_2014-04-29.png,NVDA,2014-02-18,2014-04-29,Sideway,Sideway_Up,0.5382,0.67,0.073,4.01,0.0,0.5382,0.4618,0.0,0.0
+data/images/test/Sideway/AAPL_2016-10-17_2016-12-27.png,AAPL,2016-10-17,2016-12-27,Sideway,Sideway_Up,0.5375,0.12,0.0,7.47,0.0,0.5375,0.4562,0.0063,0.0

@@ -1,0 +1,16 @@
+# Python 3.10 – 3.13 (ทดสอบบน Python 3.13)
+# --- Deep Learning ---
+tensorflow-cpu==2.20.0        # บน Mac Apple Silicon ให้ใช้ tensorflow==2.20.0 แทน
+keras==3.16.0
+h5py==3.16.0
+# --- Data / ML ---
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pillow>=11
+tabulate==0.10.0
+# --- Dataset download ---
+yfinance==1.8.0
+# --- Web app ---
+streamlit==1.68.0

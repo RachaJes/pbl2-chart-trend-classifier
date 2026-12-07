@@ -1,0 +1,7 @@
+label,train,val,test,total
+Uptrend,280,60,60,400
+Sideway_Up,280,60,60,400
+Sideway,280,60,60,400
+Sideway_Down,280,60,60,400
+Downtrend,280,60,60,400
+Total,1400,300,300,2000

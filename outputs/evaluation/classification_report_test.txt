@@ -1,0 +1,13 @@
+Best model: T2 — MobileNetV2 TL (FT top60, lr=1e-4, dropout=0.4)
+
+              precision    recall  f1-score   support
+
+     Uptrend     0.9836    1.0000    0.9917        60
+  Sideway_Up     0.9077    0.9833    0.9440        60
+     Sideway     0.9153    0.9000    0.9076        60
+Sideway_Down     1.0000    0.9167    0.9565        60
+   Downtrend     1.0000    1.0000    1.0000        60
+
+    accuracy                         0.9600       300
+   macro avg     0.9613    0.9600    0.9600       300
+weighted avg     0.9613    0.9600    0.9600       300
