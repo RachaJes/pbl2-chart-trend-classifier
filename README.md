@@ -4,6 +4,8 @@
 `Uptrend` · `Sideway_Up` · `Sideway` · `Sideway_Down` · `Downtrend`
 ด้วย **Baseline CNN** เทียบกับ **Transfer Learning (MobileNetV2 + Fine-tuning)** และให้บริการผ่านเว็บแอป **Streamlit**
 
+> 🌐 **Live app:** https://rachajes-pbl2-chart-trend-classifier-app-smdtjo.streamlit.app
+
 > ⚠️ โปรเจกต์นี้เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน
 
 ---

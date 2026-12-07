@@ -251,7 +251,8 @@ GlobalAveragePooling → Dense 128 ReLU → Dropout → Dense 5 Softmax
 
 ## 7. AI Application (Streamlit)
 
-- **ลิงก์ใช้งาน:** `https://<ชื่อแอป>.streamlit.app` *(ใส่หลัง deploy ตาม README §4)*
+- **ลิงก์ใช้งาน:** https://rachajes-pbl2-chart-trend-classifier-app-smdtjo.streamlit.app
+- **Source code (GitHub):** https://github.com/RachaJes/pbl2-chart-trend-classifier
 - **ฟีเจอร์**
   1. อัปโหลดภาพ `.png/.jpg/.jpeg` หรือกดปุ่ม "ทดสอบ" ใต้ **ภาพตัวอย่าง 10 ภาพจาก Test Set** (2 ภาพ/คลาส)
   2. แสดง **Predicted Class** (สี + ไอคอน + ความหมายภาษาไทย) และ **Confidence ของทั้ง 5 คลาส** เป็น progress bar
