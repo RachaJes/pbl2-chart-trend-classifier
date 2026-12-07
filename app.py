@@ -23,19 +23,19 @@ EVAL = ROOT / "outputs" / "evaluation"
 
 CLASSES = ["Uptrend", "Sideway_Up", "Sideway", "Sideway_Down", "Downtrend"]
 META = {
-    "Uptrend":      ("🟢", "#1a9850", "ขาขึ้นชัดเจน",
+    "Uptrend":      ("trending_up", "#1a9850", "ขาขึ้นชัดเจน",
                      "ราคาเคลื่อนขึ้นต่อเนื่อง เส้นแนวโน้มชันขึ้นมาก (S ≥ 5 เท่าของ ATR) และราคาเกาะเส้นแนวโน้มดี (R² ≥ 0.65)"),
-    "Sideway_Up":   ("🟩", "#91cf60", "Sideway เอนขึ้น",
+    "Sideway_Up":   ("north_east", "#7cb342", "Sideway เอนขึ้น",
                      "ราคาแกว่งตัวแต่ฐานค่อย ๆ ยกขึ้น ความชันบวกอ่อน ๆ (S ระหว่าง 1.5–3 เท่าของ ATR)"),
-    "Sideway":      ("⬜", "#999999", "Sideway ออกข้าง",
+    "Sideway":      ("trending_flat", "#78909c", "Sideway ออกข้าง",
                      "ราคาแกว่งในกรอบแนวนอน ความชันใกล้ศูนย์ (|S| ≤ 0.75), ไม่มีทิศทาง (R² ≤ 0.25) และกรอบราคาแคบ (≤ 8 ATR)"),
-    "Sideway_Down": ("🟧", "#fc8d59", "Sideway เอนลง",
+    "Sideway_Down": ("south_east", "#f4844c", "Sideway เอนลง",
                      "ราคาแกว่งตัวแต่ค่อย ๆ ซึมลง ความชันลบอ่อน ๆ (S ระหว่าง −3 ถึง −1.5 เท่าของ ATR)"),
-    "Downtrend":    ("🔴", "#d73027", "ขาลงชัดเจน",
+    "Downtrend":    ("trending_down", "#d73027", "ขาลงชัดเจน",
                      "ราคาเคลื่อนลงต่อเนื่อง เส้นแนวโน้มชันลงมาก (S ≤ −5 เท่าของ ATR) และราคาเกาะเส้นแนวโน้มดี (R² ≥ 0.65)"),
 }
 
-st.set_page_config(page_title="Daily Chart Trend Classifier", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Daily Chart Trend Classifier", page_icon=":material/candlestick_chart:", layout="wide")
 
 
 @st.cache_resource(show_spinner="กำลังโหลดโมเดล…")
@@ -62,7 +62,7 @@ def to_model_input(img: Image.Image) -> np.ndarray:
 # ----------------------------------------------------------------------------- sidebar
 info = load_info()
 with st.sidebar:
-    st.header("📈 เกี่ยวกับระบบ")
+    st.header(":material/info: เกี่ยวกับระบบ")
     st.write("จำแนกรูปแบบแนวโน้มของ **กราฟแท่งเทียนรายวัน (1D)** ประมาณ 40–60 แท่ง ออกเป็น 5 คลาส "
              "ด้วยโมเดล Deep Learning (CNN)")
     if info:
@@ -73,17 +73,30 @@ with st.sidebar:
     st.subheader("ความหมายของแต่ละคลาส")
     for c in CLASSES:
         icon, _, th, desc = META[c]
-        with st.expander(f"{icon} {c} — {th}"):
+        with st.expander(f"{c} — {th}", icon=f":material/{icon}:"):
             st.write(desc)
     st.caption("S = ความชันของเส้น Linear Regression ของราคาปิด × (จำนวนแท่ง−1) ÷ ATR เฉลี่ย")
 
 # ----------------------------------------------------------------------------- header
-st.title("📈 Daily Chart Trend Classifier")
+st.markdown(
+    "<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0'>"
+    "<style>.msr{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;"
+    "display:inline-block;vertical-align:middle;-webkit-font-smoothing:antialiased;"
+    "font-feature-settings:'liga';}</style>", unsafe_allow_html=True)
+
+
+def micon(name: str, color: str = "inherit", size: int = 20) -> str:
+    """ไอคอน Google Material Symbols (Rounded) สำหรับใช้ใน HTML"""
+    return f"<span class='msr' style='font-size:{size}px;color:{color}'>{name}</span>"
+
+
+st.title(":material/candlestick_chart: Daily Chart Trend Classifier")
 st.markdown("อัปโหลดภาพกราฟแท่งเทียนรายวัน หรือกดเลือก **ภาพตัวอย่าง** ด้านล่าง แล้วระบบจะทำนายแนวโน้มหลัก "
             "พร้อมค่าความเชื่อมั่นของทั้ง 5 คลาส")
-st.warning("⚠️ **Disclaimer / Responsible AI:** ผลลัพธ์เป็นการจำแนก *รูปแบบภาพ* ของกราฟในอดีตด้วย AI "
+st.warning("**Disclaimer / Responsible AI:** ผลลัพธ์เป็นการจำแนก *รูปแบบภาพ* ของกราฟในอดีตด้วย AI "
            "เพื่อการศึกษาเท่านั้น **ไม่ใช่คำแนะนำการลงทุน** และไม่ได้พยากรณ์ราคาในอนาคต "
-           "โมเดลอาจทำนายผิดได้ โดยเฉพาะกราฟที่อยู่รอยต่อระหว่างคลาส ผู้ใช้ควรตรวจสอบด้วยวิจารณญาณของตนเอง")
+           "โมเดลอาจทำนายผิดได้ โดยเฉพาะกราฟที่อยู่รอยต่อระหว่างคลาส ผู้ใช้ควรตรวจสอบด้วยวิจารณญาณของตนเอง",
+           icon=":material/gpp_maybe:")
 
 if not MODEL_PATH.exists():
     st.error("ไม่พบไฟล์โมเดล `models/best_model.keras` — กรุณารัน `python src/02_train_and_evaluate.py` ก่อน")
@@ -93,7 +106,7 @@ if not MODEL_PATH.exists():
 if "sample" not in st.session_state:
     st.session_state.sample = None
 
-tab_up, tab_sample = st.tabs(["⬆️ อัปโหลดภาพ", "🖼️ ภาพตัวอย่าง (Sample Charts)"])
+tab_up, tab_sample = st.tabs([":material/upload: อัปโหลดภาพ", ":material/photo_library: ภาพตัวอย่าง (Sample Charts)"])
 with tab_up:
     up = st.file_uploader("เลือกไฟล์ภาพกราฟ (.png, .jpg, .jpeg)", type=["png", "jpg", "jpeg"])
     st.caption("ทิปส์: ได้ผลดีที่สุดกับกราฟพื้นขาว ไม่มีแกน/ตัวหนังสือ/อินดิเคเตอร์ ประมาณ 50 แท่ง "
@@ -107,7 +120,7 @@ with tab_sample:
     for i, f in enumerate(files):
         with cols[i % 5]:
             st.image(str(f), width="stretch", caption=f.stem)
-            if st.button("▶ ทดสอบภาพนี้", key=f.name, width="stretch"):
+            if st.button("ทดสอบภาพนี้", key=f.name, width="stretch", icon=":material/play_arrow:"):
                 st.session_state.sample = str(f)
 
 img, src_name = None, None
@@ -118,7 +131,7 @@ elif st.session_state.sample:
 
 # ----------------------------------------------------------------------------- predict
 if img is None:
-    st.info("👆 อัปโหลดภาพ หรือกดปุ่ม “ทดสอบ” ใต้ภาพตัวอย่าง เพื่อเริ่มทำนาย")
+    st.info("อัปโหลดภาพ หรือกดปุ่ม “ทดสอบภาพนี้” ใต้ภาพตัวอย่าง เพื่อเริ่มทำนาย", icon=":material/touch_app:")
 else:
     model = load_model()
     with st.spinner("กำลังวิเคราะห์ภาพ…"):
@@ -135,18 +148,19 @@ else:
     with c2:
         st.markdown(f"<div style='padding:16px;border-radius:12px;border:2px solid {color};'>"
                     f"<div style='font-size:14px;opacity:.7'>เทรนด์หลักที่ทำนาย (Predicted Class)</div>"
-                    f"<div style='font-size:34px;font-weight:700;color:{color}'>{icon} {cls}</div>"
+                    f"<div style='font-size:34px;font-weight:700;color:{color};display:flex;align-items:center;gap:8px'>{micon(icon, color, 40)}{cls}</div>"
                     f"<div style='font-size:16px'>{th} — ความเชื่อมั่น <b>{prob[top]*100:.1f}%</b></div>"
                     f"<div style='font-size:13px;opacity:.75;margin-top:6px'>{desc}</div></div>",
                     unsafe_allow_html=True)
         st.write("")
         if prob[top] < 0.5 or prob[top] - prob[second] < 0.15:
             st.warning(f"ความเชื่อมั่นไม่สูง: กราฟนี้อาจอยู่รอยต่อระหว่าง **{CLASSES[top]}** กับ "
-                       f"**{CLASSES[second]}** ({prob[second]*100:.1f}%) ควรพิจารณาร่วมกับข้อมูลอื่น")
+                       f"**{CLASSES[second]}** ({prob[second]*100:.1f}%) ควรพิจารณาร่วมกับข้อมูลอื่น",
+                       icon=":material/warning:")
         st.markdown("**ค่าความเชื่อมั่นของทั้ง 5 คลาส (Prediction Confidence)**")
         for k, c in enumerate(CLASSES):
             st.markdown(f"<div style='display:flex;align-items:center;gap:8px;margin:4px 0'>"
-                        f"<div style='width:120px;font-size:14px'>{META[c][0]} {c}</div>"
+                        f"<div style='width:140px;font-size:14px;display:flex;align-items:center;gap:6px'>{micon(META[c][0], META[c][1], 20)}{c}</div>"
                         f"<div style='flex:1;background:#eee;border-radius:6px;height:18px'>"
                         f"<div style='width:{prob[k]*100:.1f}%;background:{META[c][1]};height:18px;"
                         f"border-radius:6px'></div></div>"
@@ -154,11 +168,11 @@ else:
                         unsafe_allow_html=True)
         st.download_button("ดาวน์โหลดผลลัพธ์ (CSV)",
                            pd.DataFrame({"class": CLASSES, "confidence": prob.round(4)}).to_csv(index=False),
-                           file_name="prediction.csv")
+                           file_name="prediction.csv", icon=":material/download:")
 
 # ----------------------------------------------------------------------------- model card
 st.divider()
-with st.expander("📊 ประสิทธิภาพของโมเดลบน Test Set และข้อจำกัด"):
+with st.expander("ประสิทธิภาพของโมเดลบน Test Set และข้อจำกัด", icon=":material/analytics:"):
     cm = EVAL / "confusion_matrix_test.png"
     if cm.exists():
         a, b = st.columns(2)
