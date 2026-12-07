@@ -79,7 +79,7 @@ streamlit run app.py
    ต้องมีอย่างน้อย: `app.py`, `requirements.txt`, `models/best_model.keras`, `models/model_info.json`, `samples/`, `outputs/evaluation/`
 2. ไปที่ <https://share.streamlit.io> → ล็อกอินด้วย GitHub → **Create app** → **Deploy a public app from GitHub**
 3. เลือก Repository / Branch `main` / Main file path `app.py`
-4. **Advanced settings → Python version 3.12** (หรือ 3.13) → **Deploy**
+4. **Advanced settings → Python version** ใช้ค่าเริ่มต้นได้ (ทดสอบแล้วบน 3.13 และ 3.14) → **Deploy**
 5. รอติดตั้งแพ็กเกจ (ครั้งแรก ~3–5 นาที) จะได้ลิงก์ `https://<ชื่อแอป>.streamlit.app` สำหรับแนบในรายงาน
 
 ทางเลือกอื่น: **Hugging Face Spaces** (สร้าง Space แบบ Docker → เลือก template Streamlit แล้วอัปโหลดไฟล์ชุดเดียวกัน) หรือ **Render** (Web Service, Start command: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`)
